@@ -14,10 +14,17 @@ import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 import { getHoroscope } from "@/redux/slice/HoroscopesSlice";
 
+import { getPolicyCategories } from "@/redux/slice/policySlice";
+
 const Footer = () => {
+  const { items: categories, status } = useSelector((state) => state.policy.categories);
   const { horoscope } = useSelector((state) => state.horoscope);
   const [horosType, setHorosType] = useState([]);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getPolicyCategories());
+  }, [dispatch]);
 
   useEffect(() => {
     if (!horoscope) {
@@ -179,62 +186,34 @@ const Footer = () => {
               Corporate Info
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link
-                  to="/contact-information"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight />Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/refund-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Refund & Cancellation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/terms-conditions"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Terms & Conditions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/privacy-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/disclaimer"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Disclaimer
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/shipping-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Shipping Policy
-                </Link>
-              </li>
+              {status === "failed" && <li role="alert">Unable to load policy categories.{" "}
+                <button className="underline" onClick={() => dispatch(getPolicyCategories())}>Try again</button>
+              </li>}
+              {(status === "loading" || status === "idle") && <li role="status">Loading policies…</li>}
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <Link
+                    to={`/policies/${encodeURIComponent(category.slug)}`}
+                    className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
+                  >
+                    <FaAnglesRight /> {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* CONTACT */}
           <div>
             <h4 className="font-semibold text-lg border-b border-yellow-500 pb-1 inline-block">
-              Contact Us
+              Contact Info
             </h4>
+            <Link
+              to="/contact-information"
+              className="mt-4 flex items-center gap-2 text-sm hover:text-primary transition-all duration-200 hover:translate-x-1"
+            >
+              <FaAnglesRight /> Contact Us
+            </Link>
 
             <p className="text-sm text-black leading-relaxed mt-4">
               We are available 24x7 on chat support, <a
