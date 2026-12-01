@@ -6,6 +6,7 @@ import WalletReducer from "./slice/walletSlice";
 import blogReducer from "./slice/BlogSlice";
 import aiChatReducer from "./slice/aiChatSlice";
 import uiReducer from "./slice/uiSlice";
+import policyReducer from "./slice/policySlice";
 import aiAstrologerReviewReducer from "./slice/aiAstrologerReviewSlice";
 
 export const store = configureStore({
@@ -17,6 +18,7 @@ export const store = configureStore({
     blog: blogReducer,
     aiChat: aiChatReducer,
     ui: uiReducer,
+    policy: policyReducer,
     aiAstrologerReview: aiAstrologerReviewReducer,
   },
 });
