@@ -1,6 +1,8 @@
 // footer.jsx
 
 import faviconlogo from "@/assets/logo.png";
+import footerLandscape from "@/assets/footer-landscape.jpeg";
+import footerMobile from "@/assets/footer-mobile.jpeg";
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FaAnglesRight, FaApple } from "react-icons/fa6";
@@ -56,9 +58,23 @@ const Footer = () => {
     }
   }, [horoscope]);
   return (
-    <footer className=" text-gray-800 pt-10">
-      <div className="mx-auto px-2 md:px-10">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-10 pb-12">
+    <footer className="text-gray-800">
+      <div className="relative isolate overflow-hidden bg-linear-to-b from-white to-[#fff1d2] pt-10">
+        <picture className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 block mask-[linear-gradient(to_bottom,transparent,black_75%)]">
+          <source media="(max-width: 1199px)" srcSet={footerMobile} />
+          <img
+          src={footerLandscape}
+          alt=""
+          width={1600}
+          height={378}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full object-cover object-bottom"
+          />
+        </picture>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_15%,#fff8e8e8_65%,transparent)]" />
+        <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-10">
+        <div className="grid gap-8 pb-24 sm:grid-cols-2 sm:pb-28 lg:grid-cols-4 lg:gap-10 lg:pb-40">
           {/* ABOUT */}
           <div>
             <Link to="/">
@@ -257,7 +273,7 @@ const Footer = () => {
               Download Our App
             </h4>
 
-            <div className="flex flex-col sm:flex-row gap-3 mt-4">
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="#"
                 target="_blank"
@@ -286,6 +302,8 @@ const Footer = () => {
             </div>
           </div>
         </div>
+      </div>
+
       </div>
 
       <div className="bg-black text-center text-white py-4">
