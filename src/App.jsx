@@ -63,7 +63,7 @@ const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 // all policies are lazy loaded
 const DisclaimerPage = lazy(() => import("./pages/legal/DisclaimerPage"));
 const ContactUsPage = lazy(() => import("./pages/legal/ContactUsPage"));
-const PrivacyPolicyPage = lazy(() => import("./pages/legal/PrivacyPolicyPage"));
+const PolicyPage = lazy(() => import("./pages/legal/PolicyPage"));
 const RefundPolicyPage = lazy(() => import("./pages/legal/RefundPolicyPage"));
 const ShippingPolicyPage = lazy(
   () => import("./pages/legal/ShippingPolicyPage"),
@@ -174,7 +174,8 @@ const App = () => {
             <Route path="/contact-information" element={<ContactUsPage />} />
             <Route path="/refund-policy" element={<RefundPolicyPage />} />
             <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/privacy-policy" element={<PolicyPage slug="privacy-policy" />} />
+            <Route path="/policies/:policySlug" element={<PolicyPage />} />
             <Route
               path="/terms-conditions"
               element={<TermsAndConditionsPage />}
