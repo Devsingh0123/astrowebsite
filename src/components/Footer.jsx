@@ -1,6 +1,8 @@
 // footer.jsx
 
 import faviconlogo from "@/assets/logo.png";
+import footerLandscape from "@/assets/footer-landscape.jpeg";
+import footerMobile from "@/assets/footer-mobile.jpeg";
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FaAnglesRight, FaApple } from "react-icons/fa6";
@@ -14,10 +16,17 @@ import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 import { getHoroscope } from "@/redux/slice/HoroscopesSlice";
 
+import { getPolicyCategories } from "@/redux/slice/policySlice";
+
 const Footer = () => {
+  const { items: categories, status } = useSelector((state) => state.policy.categories);
   const { horoscope } = useSelector((state) => state.horoscope);
   const [horosType, setHorosType] = useState([]);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getPolicyCategories());
+  }, [dispatch]);
 
   useEffect(() => {
     if (!horoscope) {
@@ -49,9 +58,23 @@ const Footer = () => {
     }
   }, [horoscope]);
   return (
-    <footer className=" text-gray-800 pt-10">
-      <div className="mx-auto px-2 md:px-10">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-10 pb-12">
+    <footer className="text-gray-800">
+      <div className="relative isolate overflow-hidden bg-linear-to-b from-white to-[#fff1d2] pt-10">
+        <picture className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 block mask-[linear-gradient(to_bottom,transparent,black_75%)]">
+          <source media="(max-width: 1199px)" srcSet={footerMobile} />
+          <img
+          src={footerLandscape}
+          alt=""
+          width={1600}
+          height={378}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full object-cover object-bottom"
+          />
+        </picture>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_15%,#fff8e8e8_65%,transparent)]" />
+        <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-10">
+        <div className="grid gap-8 pb-24 sm:grid-cols-2 sm:pb-28 lg:grid-cols-4 lg:gap-10 lg:pb-40">
           {/* ABOUT */}
           <div>
             <Link to="/">
@@ -179,62 +202,34 @@ const Footer = () => {
               Corporate Info
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link
-                  to="/contact-information"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight />Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/refund-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Refund & Cancellation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/terms-conditions"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Terms & Conditions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/privacy-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/disclaimer"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Disclaimer
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/shipping-policy"
-                  className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
-                >
-                  <FaAnglesRight /> Shipping Policy
-                </Link>
-              </li>
+              {status === "failed" && <li role="alert">Unable to load policy categories.{" "}
+                <button className="underline" onClick={() => dispatch(getPolicyCategories())}>Try again</button>
+              </li>}
+              {(status === "loading" || status === "idle") && <li role="status">Loading policies…</li>}
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <Link
+                    to={`/policies/${encodeURIComponent(category.slug)}`}
+                    className="flex items-center gap-2 hover:text-primary transition-all duration-200 hover:translate-x-1"
+                  >
+                    <FaAnglesRight /> {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* CONTACT */}
           <div>
             <h4 className="font-semibold text-lg border-b border-yellow-500 pb-1 inline-block">
-              Contact Us
+              Contact Info
             </h4>
+            <Link
+              to="/contact-information"
+              className="mt-4 flex items-center gap-2 text-sm hover:text-primary transition-all duration-200 hover:translate-x-1"
+            >
+              <FaAnglesRight /> Contact Us
+            </Link>
 
             <p className="text-sm text-black leading-relaxed mt-4">
               We are available 24x7 on chat support, <a
@@ -278,7 +273,7 @@ const Footer = () => {
               Download Our App
             </h4>
 
-            <div className="flex flex-col sm:flex-row gap-3 mt-4">
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="#"
                 target="_blank"
@@ -307,6 +302,8 @@ const Footer = () => {
             </div>
           </div>
         </div>
+      </div>
+
       </div>
 
       <div className="bg-black text-center text-white py-4">
